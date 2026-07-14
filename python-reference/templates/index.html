@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- HERO -->
+<section class="bg-gradient-to-b from-emerald-950/60 to-zinc-950 py-24">
+  <div class="mx-auto max-w-6xl px-4 text-center">
+    <p class="inline-block rounded-full border border-emerald-500/50 bg-emerald-500/10 px-4 py-1 text-xs font-bold tracking-widest text-emerald-400">
+      KUAT • DISIPLIN • BERAKHLAK
+    </p>
+    <h1 class="mt-6 text-4xl font-black sm:text-6xl">
+      MOSSDEF SYSTEM<br />
+      <span class="text-emerald-400">Moslem Street Fighter Academy</span>
+    </h1>
+    <p class="mx-auto mt-6 max-w-xl text-lg text-zinc-300">
+      Akademi bela diri praktis yang memadukan street self-defense dengan
+      pembinaan fisik, mental, dan akhlak islami.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-4">
+      <a href="{{ url_for('daftar') }}" class="rounded-full bg-emerald-500 px-8 py-3 font-bold text-zinc-950 hover:bg-emerald-400">Daftar Anggota Baru</a>
+      <a href="#program" class="rounded-full border border-zinc-600 px-8 py-3 font-bold hover:border-emerald-400 hover:text-emerald-400">Lihat Program</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM (dinamis dari Supabase) -->
+<section id="program" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-20">
+  <h2 class="text-center text-3xl font-black">Program Latihan</h2>
+  <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {% for p in programs %}
+    <div class="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 hover:border-emerald-500/60">
+      <span class="text-4xl">{{ p.icon }}</span>
+      <h3 class="mt-4 text-xl font-bold">{{ p.title }}</h3>
+      <p class="mt-1 text-xs font-semibold text-emerald-500">{{ p.age_group }}</p>
+      <p class="mt-3 text-sm text-zinc-400">{{ p.description }}</p>
+      <a href="{{ url_for('daftar', program=p.slug) }}" class="mt-5 inline-block text-sm font-bold text-emerald-400 hover:underline">Daftar kelas ini →</a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- JADWAL (dinamis dari Supabase) -->
+<section id="jadwal" class="border-y border-zinc-800 bg-zinc-900/40 scroll-mt-20 py-20">
+  <div class="mx-auto max-w-6xl px-4">
+    <h2 class="text-center text-3xl font-black">Jadwal Mingguan</h2>
+    <div class="mt-10 overflow-x-auto rounded-2xl border border-zinc-800">
+      <table class="w-full min-w-[640px] text-left text-sm">
+        <thead class="bg-zinc-900 text-xs uppercase text-zinc-400">
+          <tr>
+            <th class="px-5 py-4">Hari</th><th class="px-5 py-4">Waktu</th>
+            <th class="px-5 py-4">Kelas</th><th class="px-5 py-4">Lokasi</th>
+            <th class="px-5 py-4">Pelatih</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-zinc-800">
+          {% for s in schedules %}
+          <tr class="hover:bg-zinc-900/60">
+            <td class="px-5 py-4 font-semibold text-emerald-400">{{ s.day }}</td>
+            <td class="px-5 py-4 text-zinc-300">{{ s.time_range }}</td>
+            <td class="px-5 py-4 font-medium">{{ s.program_title }}</td>
+            <td class="px-5 py-4 text-zinc-400">{{ s.location }}</td>
+            <td class="px-5 py-4 text-zinc-400">{{ s.coach }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONI (dinamis dari Supabase) -->
+<section class="mx-auto max-w-6xl px-4 py-20">
+  <h2 class="text-center text-3xl font-black">Kata Anggota Kami</h2>
+  <div class="mt-12 grid gap-6 sm:grid-cols-3">
+    {% for t in testimonials %}
+    <figure class="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6">
+      <p class="text-emerald-400">★★★★★</p>
+      <blockquote class="mt-3 text-sm text-zinc-300">“{{ t.quote }}”</blockquote>
+      <figcaption class="mt-4">
+        <p class="font-bold">{{ t.name }}</p>
+        <p class="text-xs text-zinc-500">{{ t.role }}</p>
+      </figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}

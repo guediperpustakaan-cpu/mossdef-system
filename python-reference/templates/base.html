@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}MOSSDEF SYSTEM & M.S.F.A{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 antialiased">
+
+  <!-- Navbar responsif -->
+  <header class="sticky top-0 z-50 border-b border-zinc-800 bg-zinc-950/90 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <a href="{{ url_for('index') }}" class="flex items-center gap-2">
+        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500 text-lg font-black text-zinc-950">M</span>
+        <span class="leading-tight">
+          <span class="block text-sm font-black tracking-widest text-emerald-400">MOSSDEF SYSTEM</span>
+          <span class="block text-[10px] font-semibold text-zinc-400">MOSLEM STREET FIGHTER ACADEMY</span>
+        </span>
+      </a>
+      <nav class="hidden items-center gap-6 md:flex">
+        <a href="{{ url_for('index') }}" class="text-sm text-zinc-300 hover:text-emerald-400">Beranda</a>
+        <a href="{{ url_for('index') }}#program" class="text-sm text-zinc-300 hover:text-emerald-400">Program</a>
+        <a href="{{ url_for('index') }}#jadwal" class="text-sm text-zinc-300 hover:text-emerald-400">Jadwal</a>
+        <a href="{{ url_for('kontak') }}" class="text-sm text-zinc-300 hover:text-emerald-400">Kontak</a>
+        <a href="{{ url_for('admin') }}" class="text-sm text-zinc-300 hover:text-emerald-400">Admin</a>
+        <a href="{{ url_for('daftar') }}" class="rounded-full bg-emerald-500 px-5 py-2 text-sm font-bold text-zinc-950 hover:bg-emerald-400">Daftar Sekarang</a>
+      </nav>
+      <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')"
+              class="rounded-md border border-zinc-700 p-2 md:hidden" aria-label="Menu">☰</button>
+    </div>
+    <nav id="mobile-menu" class="hidden border-t border-zinc-800 px-4 py-3 md:hidden">
+      <a href="{{ url_for('index') }}" class="block py-2 text-sm text-zinc-300">Beranda</a>
+      <a href="{{ url_for('index') }}#program" class="block py-2 text-sm text-zinc-300">Program</a>
+      <a href="{{ url_for('index') }}#jadwal" class="block py-2 text-sm text-zinc-300">Jadwal</a>
+      <a href="{{ url_for('kontak') }}" class="block py-2 text-sm text-zinc-300">Kontak</a>
+      <a href="{{ url_for('admin') }}" class="block py-2 text-sm text-zinc-300">Admin</a>
+      <a href="{{ url_for('daftar') }}" class="mt-2 block rounded-full bg-emerald-500 px-5 py-2 text-center text-sm font-bold text-zinc-950">Daftar Sekarang</a>
+    </nav>
+  </header>
+
+  <!-- Flash messages -->
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% if msgs %}
+      <div class="mx-auto max-w-3xl px-4 pt-6">
+        {% for category, msg in msgs %}
+          <p class="rounded-lg border px-4 py-3 text-sm
+                    {{ 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400' if category == 'success'
+                       else 'border-red-500/40 bg-red-500/10 text-red-400' }}">
+            {{ msg }}
+          </p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main class="min-h-screen">{% block content %}{% endblock %}</main>
+
+  <footer class="border-t border-zinc-800 py-8 text-center text-xs text-zinc-600">
+    © MOSSDEF SYSTEM & M.S.F.A — Kuat • Disiplin • Berakhlak
+  </footer>
+</body>
+</html>

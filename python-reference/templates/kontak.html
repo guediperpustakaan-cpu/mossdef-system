@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Kontak — M.S.F.A{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-6xl px-4 py-16">
+  <h1 class="text-3xl font-black sm:text-4xl">Kontak M.S.F.A</h1>
+  <div class="mt-10 grid gap-10 md:grid-cols-2">
+    <div class="space-y-5">
+      <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 p-5">📍 Jl. Perjuangan No. 45, Jakarta Timur</div>
+      <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 p-5">📞 +62 812-3456-7890</div>
+      <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 p-5">✉️ info@msfa-academy.id</div>
+      <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 p-5">🕐 Senin–Sabtu, 08.00–21.00 WIB</div>
+    </div>
+    <form method="POST" class="space-y-4 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 sm:p-8">
+      <h2 class="text-xl font-bold">Kirim Pesan</h2>
+      <input name="name" required placeholder="Nama Anda" class="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm focus:border-emerald-500 focus:outline-none" />
+      <input name="email" type="email" required placeholder="Email Anda" class="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm focus:border-emerald-500 focus:outline-none" />
+      <input name="subject" required placeholder="Subjek" class="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm focus:border-emerald-500 focus:outline-none" />
+      <textarea name="message" rows="4" required placeholder="Tulis pesan Anda…" class="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm focus:border-emerald-500 focus:outline-none"></textarea>
+      <button type="submit" class="w-full rounded-full bg-emerald-500 py-3 font-bold text-zinc-950 hover:bg-emerald-400">Kirim Pesan</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

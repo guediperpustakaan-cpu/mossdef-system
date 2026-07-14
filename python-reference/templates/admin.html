@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Admin — M.S.F.A{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-6xl px-4 py-16">
+  <h1 class="text-3xl font-black sm:text-4xl">Dasbor Admin</h1>
+
+  <div class="mt-8 grid gap-4 sm:grid-cols-3">
+    <div class="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6">
+      <p class="text-3xl font-black text-emerald-400">{{ registrations|length }}</p>
+      <p class="text-sm text-zinc-400">Total Pendaftar</p>
+    </div>
+    <div class="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6">
+      <p class="text-3xl font-black text-emerald-400">{{ messages|length }}</p>
+      <p class="text-sm text-zinc-400">Pesan Masuk</p>
+    </div>
+    <div class="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6">
+      <p class="text-3xl font-black text-emerald-400">{{ program_count }}</p>
+      <p class="text-sm text-zinc-400">Program Aktif</p>
+    </div>
+  </div>
+
+  <h2 class="mt-14 text-2xl font-bold">📝 Pendaftar Terbaru</h2>
+  {% if registrations %}
+  <div class="mt-4 overflow-x-auto rounded-2xl border border-zinc-800">
+    <table class="w-full min-w-[800px] text-left text-sm">
+      <thead class="bg-zinc-900 text-xs uppercase text-zinc-400">
+        <tr>
+          <th class="px-4 py-3">Nama</th><th class="px-4 py-3">Kontak</th>
+          <th class="px-4 py-3">Usia</th><th class="px-4 py-3">Program</th>
+          <th class="px-4 py-3">Pengalaman</th><th class="px-4 py-3">Waktu</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-zinc-800">
+        {% for r in registrations %}
+        <tr class="hover:bg-zinc-900/60">
+          <td class="px-4 py-3 font-semibold">{{ r.full_name }}</td>
+          <td class="px-4 py-3 text-zinc-400">{{ r.email }}<br /><span class="text-xs">{{ r.phone }}</span></td>
+          <td class="px-4 py-3">{{ r.age }}</td>
+          <td class="px-4 py-3 text-emerald-400">{{ program_map.get(r.program_slug, r.program_slug) }}</td>
+          <td class="px-4 py-3 capitalize">{{ r.experience }}</td>
+          <td class="px-4 py-3 text-zinc-400">{{ r.created_at[:16].replace('T', ' ') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="mt-4 rounded-xl border border-zinc-800 bg-zinc-900/40 p-6 text-sm text-zinc-400">Belum ada pendaftar.</p>
+  {% endif %}
+
+  <h2 class="mt-14 text-2xl font-bold">📩 Pesan Kontak</h2>
+  {% if messages %}
+  <div class="mt-4 space-y-4">
+    {% for m in messages %}
+    <div class="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <p class="font-bold">{{ m.name }} <span class="font-normal text-zinc-500">({{ m.email }})</span></p>
+        <p class="text-xs text-zinc-500">{{ m.created_at[:16].replace('T', ' ') }}</p>
+      </div>
+      <p class="mt-1 text-sm font-semibold text-emerald-400">{{ m.subject }}</p>
+      <p class="mt-2 text-sm text-zinc-300">{{ m.message }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="mt-4 rounded-xl border border-zinc-800 bg-zinc-900/40 p-6 text-sm text-zinc-400">Belum ada pesan masuk.</p>
+  {% endif %}
+</div>
+{% endblock %}
